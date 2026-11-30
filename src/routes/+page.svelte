@@ -58,37 +58,53 @@
 
             <article>
                 <p>04</p>
-                <p>team{data.person.team_s13}</p>
-                <p>Jadon, Julian, Lynn</p>
+                <p>Frameworks</p>
+                <p>SvelteKit, Angular, react & next.js, 11ty</p>
             </article>
         </div>
     </div>
 
     <h3>Wat weetjes over mij</h3>
-        <dl>
-            <dt>Favoriete film</dt>
-            <dd>{data.person.fav_movie}</dd>
+        <dl class="facts">
+            <article>
+                <a href="https://nl.wikipedia.org/wiki/The_Wolf_of_Wall_Street_(2013)">
+                    <dt>Favoriete film</dt>
+                    <dd>{data.person.fav_movie}</dd>
+                </a>
+            </article>
 
-            <dt>Favoriete muziek genre</dt>
-            <dd>{data.person.fav_music_genre}</dd>
+            <article>
+                <a href="https://open.spotify.com/intl-nl/track/6Tsu3OsuMz4KEGKbOYd6A0">
+                    <dt>Favoriete muziek genre</dt>
+                    <dd>90's HipHop</dd>
+                </a>
+            </article>
 
-            <dt>Woonplaats</dt>
-            <dd>{data.person.residency}</dd>
+            <article>
+                <a href="https://nl.wikipedia.org/wiki/Leiden">
+                    <dt>Woonplaats</dt>
+                    <dd>Voorhout</dd>
+                </a>
+            </article>
+
         </dl>
 </section>
 
 <style>
 
     #home {
-        background-color: var(--primary-color);
+        box-sizing: border-box;
         min-height: 100svh;
         padding: 15px 25px;
-        
+        background-color: var(--primary-color);
+        scroll-snap-align: start;
     }
 
     #about {
+        box-sizing: border-box;
+        min-height: 100svh;
         padding: 15px 25px;
-
+        scroll-snap-align: start;
     }
 
     .nav-head {
@@ -128,6 +144,16 @@
         }
     }
 
+    .facts {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        @media (width > 500px){
+            flex-direction: row;
+        }
+    }
+
     a {
         text-decoration: none;
         color: var(--text-color);
@@ -137,8 +163,8 @@
         width: 1.5rem;
     }
 
-    span {
-		font-size: clamp(1.4rem, 9vw, 2.5rem);	
+    .nav-head span {
+		font-size: 1.25em;	
     }
 
     article {
@@ -146,4 +172,62 @@
         border:solid 2px rgb(from var(--border-color) r g b / 30%);
         padding: .5rem;
     }
+
+
+    h3 {
+        padding-top: 5rem;
+    }
+
+    dt {
+        font-weight: 800;
+    }
+
+    dd {
+        margin: 0;
+    }
+
+    /* Scroll-animaties
+       Gebaseerd op de "Image reveal" en "Contact list" demo's van Chrome for Developers:
+       https://developer.chrome.com/docs/css-ui/scroll-driven-animations */
+
+    @keyframes hero-out {
+        to {
+            opacity: 0;
+            translate: 0 -4rem;
+            scale: 0.95;
+        }
+    }
+
+    @keyframes reveal {
+        from {
+            opacity: 0;
+            translate: 0 2rem;
+            scale: 0.97;
+        }
+    }
+
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .intro {
+                animation: hero-out linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 70svh;
+            }
+
+            .kop,
+            .grid article,
+            h3,
+            .facts article {
+                animation: reveal ease-out both;
+                animation-timeline: view();
+                animation-range: entry 10% cover 30%;
+            }
+
+            .grid article:nth-child(even) {
+                animation-range: entry 20% cover 40%;
+            }
+        }
+    }
+
 </style>
+
